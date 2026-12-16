@@ -57,7 +57,7 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Touch controls. Keyboard users have shortcuts; these appear only when the primary
    input is touch, with 44×44 targets (Apple HIG minimum). */
-.touchbar { display: none; }
+.touchbar, .keyrow { display: none; }
 @media (hover: none) and (pointer: coarse) {
   .touchbar { display: flex; gap: 4px; position: fixed; top: 8px; left: 8px; z-index: 2; }
   .tb {
@@ -70,6 +70,15 @@ button, input, select { font: inherit; color: inherit; }
   .tb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
   .theme-toggle { top: 8px; right: 8px; width: 44px; height: 44px; opacity: .45; }
   .hint, .start kbd { display: none; }
+  .answer { min-width: 0; }
+  .keyrow { display: flex; gap: 8px; }
+  .keyrow[hidden] { display: none; }
+  .xk {
+    width: 56px; min-height: 48px; padding: 0; font-size: 30px; line-height: 1;
+    border: 0; border-radius: var(--radius-field); background: var(--surface); color: var(--text);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  .xk:active { background: var(--hairline); }
 }
 
 .screen { min-height: 100vh; }
@@ -128,6 +137,7 @@ button, input, select { font: inherit; color: inherit; }
   outline: 2px solid transparent; caret-color: var(--accent);
 }
 .answer:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.answer-row { display: flex; gap: 8px; max-width: 92vw; }
 .corner { position: fixed; bottom: 18px; font-size: 14px; color: var(--faint); }
 .corner.bl { left: 24px; } .corner.br { right: 24px; }
 

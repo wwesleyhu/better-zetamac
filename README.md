@@ -16,6 +16,8 @@ On the Ready screen, pick a preset (click it, or press `1`–`9` / `↑↓`), th
 
 On phones and tablets (any device whose main input is touch), small icon buttons appear in the top-left corner in place of the keyboard shortcuts: **Stats**, **Back**, **Exit** (✕, which abandons a running game) and **New game** (↻).
 
+The iPhone number pad has no − or / key, so in Negatives and Fractions an extra key appears beside the answer box on touch devices. The − key toggles the sign, so you can tap it before or after the digits.
+
 | Key | Ready / Results | Game | Stats |
 |---|---|---|---|
 | `R` / `Enter` | start | `R`: abandon + restart | — |

@@ -51,8 +51,12 @@
 <section id="game" class="screen" aria-label="Game" hidden>
   <div class="stage">
     <div id="prompt" class="prompt" aria-live="off"></div>
-    <input id="answer" class="answer" type="text" inputmode="decimal" autocomplete="off" autocorrect="off"
-           autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Answer">
+    <div class="answer-row">
+      <input id="answer" class="answer" type="text" inputmode="decimal" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Answer">
+      <!-- Touch only: answer keys the phone's number pad lacks (iOS has no numeric keyboard with − or /). -->
+      <div id="keyrow" class="keyrow" hidden></div>
+    </div>
   </div>
   <div id="clock" class="corner bl"></div>
   <div id="score" class="corner br"></div>

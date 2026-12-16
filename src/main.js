@@ -45,7 +45,7 @@ const el = {
   presets: $('presets'), start: $('start'), custom: /** @type {HTMLFormElement} */ ($('custom')), cErrors: $('c-errors'), notice: $('notice'),
   prompt: $('prompt'), answer: /** @type {HTMLInputElement} */ ($('answer')), clock: $('clock'), score: $('score'),
   resScore: $('res-score'), resPr: $('res-pr'), resLine: $('res-line'), resNotice: $('res-notice'),
-  theme: $('theme'), touchbar: $('touchbar'), statsBody: $('stats-body'), importFile: /** @type {HTMLInputElement} */ ($('import-file')),
+  theme: $('theme'), touchbar: $('touchbar'), keyrow: $('keyrow'), statsBody: $('stats-body'), importFile: /** @type {HTMLInputElement} */ ($('import-file')),
 };
 
 // ── App state ──
@@ -225,7 +225,10 @@ function startGame() {
     ? { weakFacts: weakFacts(gamesFor(store.games, STANDARD_KEY), classifier(presets()[0].config)) }
     : undefined;
   ui.rules = inputRules(cfg);
-  el.answer.inputMode = ui.rules.extraKeys ? 'decimal' : 'numeric';
+  el.answer.inputMode = ui.rules.extraKeys.includes('.') ? 'decimal' : 'numeric';
+  const extra = [...ui.rules.extraKeys].filter((k) => k !== '.'); // the decimal pad already has "."
+  el.keyrow.innerHTML = extra.map((k) => `<button type="button" class="xk" data-key="${k}" aria-label="${EXTRA_KEYS[k].aria}">${EXTRA_KEYS[k].text}</button>`).join('');
+  el.keyrow.hidden = !extra.length;
   el.answer.value = '';
   ui.lastValid = '';
   el.score.textContent = 'Score 0';
@@ -464,6 +467,37 @@ function gameKey(e, key) {
   inp.setRangeText(key, s, t, 'end');
   inp.dispatchEvent(new Event('input'));
 }
+
+/** @type {Record<string, { text: string, aria: string }>} */
+const EXTRA_KEYS = { '-': { text: '\u2212', aria: 'Minus (toggles the sign)' }, '/': { text: '/', aria: 'Slash' } };
+
+/**
+ * On-screen answer key. "−" toggles a leading minus wherever the caret is, like a
+ * calculator's ± key, so the sign can be added before or after the digits.
+ * @param {string} key
+ */
+function typeExtraKey(key) {
+  const inp = el.answer;
+  const v = inp.value;
+  const s = inp.selectionStart ?? v.length, t = inp.selectionEnd ?? s;
+  const [text, from, to] = key === '-' ? [v.startsWith('-') ? v.slice(1) : `-${v}`, 0, v.length] : [key, s, t];
+  if (!ui.rules.valid(v.slice(0, from) + text + v.slice(to))) return;
+  if (document.activeElement !== inp) inp.focus();
+  inp.setRangeText(text, from, to, 'end');
+  inp.dispatchEvent(new Event('input'));
+}
+// Act on press, not click: it's faster, and cancelling it keeps focus (and the phone keyboard) on the answer box.
+el.keyrow.addEventListener('pointerdown', (e) => {
+  const b = /** @type {HTMLElement} */ (e.target).closest('.xk');
+  if (!(b instanceof HTMLElement) || !ui.game) return;
+  e.preventDefault();
+  typeExtraKey(/** @type {string} */ (b.dataset.key));
+});
+// Activation without a pointer press (e.g. a screen reader) arrives as a click with detail 0.
+el.keyrow.addEventListener('click', (e) => {
+  const b = /** @type {HTMLElement} */ (e.target).closest('.xk');
+  if (b instanceof HTMLElement && ui.game && e.detail === 0) typeExtraKey(/** @type {string} */ (b.dataset.key));
+});
 
 // ── Lifecycle: tab close/reload abandons; hidden tabs leave a pending record ──
 window.addEventListener('pagehide', () => {
