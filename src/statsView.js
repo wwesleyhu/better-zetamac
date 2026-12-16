@@ -270,5 +270,6 @@ function dataSection(store) {
   return `<section><h2 class="display">Data</h2><div class="row"><button id="export" class="btn" type="button">Export</button>`
     + `<button id="import" class="btn" type="button">Import</button><span class="muted">${store.games.length} games &middot; ${store.abandons.length} abandons &middot; ~${fmt(u * 100, 1)}% of storage</span></div>`
     + `<p id="io-msg" class="note" role="status"></p>${warn}`
-    + '<p class="note">Export downloads all data as JSON. Import merges a file into this browser’s data and skips duplicates. Use this to move data between the local file and the hosted app.</p></section>';
+    + '<p class="note"><strong>Export</strong> saves all your data as a <code>.json</code> file.</p>'
+    + '<p class="note"><strong>Import</strong> accepts only files from Better Zetamac’s Export (not Zetamac or CSV). It adds new games, skips duplicates and deletes nothing.</p></section>';
 }
