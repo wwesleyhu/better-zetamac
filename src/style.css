@@ -55,6 +55,23 @@ button, input, select { font: inherit; color: inherit; }
 }
 .theme-toggle:hover { opacity: .6; }
 
+/* Touch controls. Keyboard users have shortcuts; these appear only when the primary
+   input is touch, with 44×44 targets (Apple HIG minimum). */
+.touchbar { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .touchbar { display: flex; gap: 4px; position: fixed; top: 8px; left: 8px; z-index: 2; }
+  .tb {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 50%; background: transparent; color: var(--muted);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .tb[hidden] { display: none; }
+  .tb:active { background: var(--surface); color: var(--text); }
+  .tb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-toggle { top: 8px; right: 8px; width: 44px; height: 44px; opacity: .45; }
+  .hint, .start kbd { display: none; }
+}
+
 .screen { min-height: 100vh; }
 .screen.fade { animation: fade 140ms ease-out; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }

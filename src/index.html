@@ -13,6 +13,13 @@
 </head>
 <body>
 <button id="theme" class="theme-toggle" type="button" aria-label="Toggle theme (T)" title="Theme (T)">&#9680;</button>
+<!-- Touch controls: shown only when the primary input is touch (see style.css); data-on lists the screens each appears on. -->
+<nav id="touchbar" class="touchbar" aria-label="Controls">
+  <button type="button" class="tb" data-act="back" data-on="stats" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="tb" data-act="exit" data-on="game results" aria-label="Exit to menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="tb" data-act="restart" data-on="game results" aria-label="New game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+  <button type="button" class="tb" data-act="stats" data-on="ready results" aria-label="Stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>
+</nav>
 
 <section id="ready" class="screen" aria-label="Ready">
   <div class="col">

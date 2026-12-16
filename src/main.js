@@ -45,7 +45,7 @@ const el = {
   presets: $('presets'), start: $('start'), custom: /** @type {HTMLFormElement} */ ($('custom')), cErrors: $('c-errors'), notice: $('notice'),
   prompt: $('prompt'), answer: /** @type {HTMLInputElement} */ ($('answer')), clock: $('clock'), score: $('score'),
   resScore: $('res-score'), resPr: $('res-pr'), resLine: $('res-line'), resNotice: $('res-notice'),
-  theme: $('theme'), statsBody: $('stats-body'), importFile: /** @type {HTMLInputElement} */ ($('import-file')),
+  theme: $('theme'), touchbar: $('touchbar'), statsBody: $('stats-body'), importFile: /** @type {HTMLInputElement} */ ($('import-file')),
 };
 
 // ── App state ──
@@ -101,6 +101,7 @@ function show(s) {
   node.classList.remove('fade');
   if (s === 'results' || s === 'stats') { void node.offsetWidth; node.classList.add('fade'); }
   ui.screen = s;
+  for (const b of el.touchbar.querySelectorAll('.tb')) /** @type {HTMLElement} */ (b).hidden = !(/** @type {HTMLElement} */ (b).dataset.on ?? '').split(' ').includes(s);
 }
 
 // ── Ready ──
@@ -312,6 +313,19 @@ document.addEventListener('mousedown', (e) => {
   if (ui.screen === 'game' && e.target !== el.answer) e.preventDefault(); // keep focus in the input
 });
 el.theme.addEventListener('mousedown', (e) => e.preventDefault());
+
+function restartGame() { abandonGame(); startGame(); }
+function exitGame() { abandonGame(); el.answer.blur(); showReady(); }
+
+el.touchbar.addEventListener('click', (e) => {
+  const b = /** @type {HTMLElement} */ (e.target).closest('.tb');
+  if (!(b instanceof HTMLElement)) return;
+  const act = b.dataset.act;
+  if (act === 'back') closeStats();
+  else if (act === 'stats') openStats();
+  else if (act === 'restart') { if (ui.screen === 'game') restartGame(); else startGame(); }
+  else if (act === 'exit') { if (ui.screen === 'game') exitGame(); else showReady(); }
+});
 el.theme.addEventListener('click', () => { toggleTheme(); if (ui.game) el.answer.focus(); });
 
 // ── Results (§9.5) ──
@@ -434,8 +448,8 @@ window.addEventListener('keydown', (e) => {
  */
 function gameKey(e, key) {
   if (key === 'Backspace') return;
-  if (key === 'r') { e.preventDefault(); if (!e.repeat) { abandonGame(); startGame(); } return; }
-  if (key === 'Escape') { e.preventDefault(); abandonGame(); el.answer.blur(); showReady(); return; }
+  if (key === 'r') { e.preventDefault(); if (!e.repeat) restartGame(); return; }
+  if (key === 'Escape') { e.preventDefault(); exitGame(); return; }
   if (key === 't') { e.preventDefault(); toggleTheme(); return; }
   if (key.length !== 1 || !(/[0-9]/.test(key) || ui.rules.extraKeys.includes(key))) { e.preventDefault(); return; }
   const inp = el.answer;

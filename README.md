@@ -14,6 +14,8 @@ Keep `dist/index.html` in one fixed folder. Browsers tie `file://` storage to th
 
 On the Ready screen, pick a preset (click it, or press `1`–`9` / `↑↓`), then press **Enter** or click the **Start** button under the list.
 
+On phones and tablets (any device whose main input is touch), small icon buttons appear in the top-left corner in place of the keyboard shortcuts: **Stats**, **Back**, **Exit** (✕, which abandons a running game) and **New game** (↻).
+
 | Key | Ready / Results | Game | Stats |
 |---|---|---|---|
 | `R` / `Enter` | start | `R`: abandon + restart | — |
