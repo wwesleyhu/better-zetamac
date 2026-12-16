@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f5">
+<meta name="description" content="Keyboard-only mental arithmetic trainer with per-config stats.">
+<title>Better Zetamac</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>/*@CSS@*/</style>
+</head>
+<body>
+<button id="theme" class="theme-toggle" type="button" aria-label="Toggle theme (T)" title="Theme (T)">&#9680;</button>
+
+<section id="ready" class="screen" aria-label="Ready">
+  <div class="col">
+    <h1 class="title display">Better Zetamac</h1>
+    <ol id="presets" class="presets" aria-label="Presets"></ol>
+    <form id="custom" class="custom" hidden novalidate>
+      <fieldset id="c-modes"><legend>Modes</legend></fieldset>
+      <fieldset id="c-ops"><legend>Operations</legend></fieldset>
+      <fieldset id="c-ranges"><legend>Standard ranges</legend>
+        <div class="range-row"><span class="lbl">+ / &minus;</span>
+          (<input type="number" name="add00" min="0" max="9999" aria-label="Addition left min"> to <input type="number" name="add01" min="0" max="9999" aria-label="Addition left max">)
+          + (<input type="number" name="add10" min="0" max="9999" aria-label="Addition right min"> to <input type="number" name="add11" min="0" max="9999" aria-label="Addition right max">)</div>
+        <div class="range-row"><span class="lbl">&times; / &divide;</span>
+          (<input type="number" name="mul00" min="0" max="9999" aria-label="Multiplication left min"> to <input type="number" name="mul01" min="0" max="9999" aria-label="Multiplication left max">)
+          &times; (<input type="number" name="mul10" min="0" max="9999" aria-label="Multiplication right min"> to <input type="number" name="mul11" min="0" max="9999" aria-label="Multiplication right max">)</div>
+      </fieldset>
+      <fieldset><legend>Duration</legend>
+        <label><input type="number" name="duration" min="10" max="3600" step="1" aria-label="Duration in seconds"> seconds</label>
+      </fieldset>
+      <ul id="c-errors" class="errors" hidden></ul>
+    </form>
+    <!-- Outside the form but owned by it (form attribute), so Enter in a Custom field still submits. -->
+    <button id="start" class="btn primary start" type="submit" form="custom"></button>
+    <p class="hint">Enter / R start &middot; 1&ndash;9 or &uarr;&darr; preset &middot; S stats &middot; T theme</p>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </div>
+</section>
+
+<section id="game" class="screen" aria-label="Game" hidden>
+  <div class="stage">
+    <div id="prompt" class="prompt" aria-live="off"></div>
+    <input id="answer" class="answer" type="text" inputmode="decimal" autocomplete="off" autocorrect="off"
+           autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Answer">
+  </div>
+  <div id="clock" class="corner bl"></div>
+  <div id="score" class="corner br"></div>
+</section>
+
+<section id="results" class="screen" aria-label="Results" hidden>
+  <div class="wrap">
+    <p id="res-score" class="big display"></p>
+    <p id="res-pr" class="newpr" hidden></p>
+    <p id="res-line" class="sub"></p>
+    <p id="res-notice" class="notice" hidden></p>
+    <p class="hint">R again &middot; S stats &middot; Esc menu</p>
+  </div>
+</section>
+
+<section id="stats" class="screen" aria-label="Stats" hidden>
+  <div id="stats-body" class="stats"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+</section>
+
+<script>/*@JS@*/</script>
+</body>
+</html>
