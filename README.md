@@ -55,6 +55,8 @@ build.mjs          esbuild → inline into dist/index.html (+ PWA files)
 
 `vercel.json` runs `npm run build` and serves `dist/`. The build also writes `manifest.webmanifest`, `sw.js` (its cache name changes with every build) and PNG icons. The manifest link and service worker are added only when the page is served over http(s), so the `file://` version has no console errors. To move your history from the local file to the hosted app, use Export on the file, then Import on the site. Import is idempotent.
 
+**Analytics:** on https the page calls `inject()` from `@vercel/analytics`, which esbuild bundles into the page. It loads `/_vercel/insights/script.js`. It counts one page view per visit. Turn it on in the Vercel dashboard under **Analytics → Enable**, then redeploy. The `file://` and local-server versions don't load it.
+
 ## Decisions where the TDD was silent or inconsistent
 
 - **Abandon record shape:** §3.5 says `{ t0, k, elapsedMs, score }` and §6.2 says `{ t0, k, ms, s }`. The app uses the §6.2 schema.

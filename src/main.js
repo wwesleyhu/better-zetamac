@@ -17,6 +17,7 @@ import { gamesFor, sessions, prs, weakFacts } from './stats.js';
 import { fit, predictNext, Z80 } from './model.js';
 import { fmt, fmtSigned, esc } from './util.js';
 import { renderStats } from './statsView.js';
+import { inject } from '@vercel/analytics';
 
 /** @typedef {import('./gen/common.js').Config} Config */
 /** @typedef {'ready' | 'game' | 'results' | 'stats'} Screen */
@@ -526,6 +527,11 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => { /* offline support is optional */ }); });
   }
 }
+
+// ── Vercel Web Analytics, https only: its script route exists only on Vercel
+// deployments with Analytics enabled. mode is explicit because the unminified
+// esbuild bundle sets NODE_ENV to "development", which would load the debug script.
+if (location.protocol === 'https:') inject({ mode: 'production' });
 
 // ── Boot ──
 for (const p of presets()) registerConfig(configKey(p.config), p.name, p.config);
